@@ -1,0 +1,189 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 210 20% 98%;
+    --foreground: 222.2 47.4% 11.2%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 47.4% 11.2%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 47.4% 11.2%;
+
+    --primary: 241 84% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 174 72% 56%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 241 84% 60%;
+
+    --radius: 0.75rem;
+
+    --font-sans: 'Inter', sans-serif;
+    --font-heading: 'Poppins', sans-serif;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 222.2 47.4% 11.2%;
+    --sidebar-primary: 241 84% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 40% 96%;
+    --sidebar-accent-foreground: 222.2 47.4% 11.2%;
+    --sidebar-border: 214.3 31.8% 91.4%;
+    --sidebar-ring: 241 84% 60%;
+
+    /* Signature gradients & shadows */
+    --gradient-primary: linear-gradient(135deg, hsl(241 84% 60%), hsl(174 72% 56%));
+    --gradient-surface: linear-gradient(180deg, hsl(0 0% 100%), hsl(210 40% 96%));
+    --shadow-elevated: 0 10px 30px -10px hsl(241 84% 60% / 0.35);
+    --shadow-soft: 0 6px 16px -8px hsl(222.2 47.4% 11.2% / 0.08);
+
+    /* Motion */
+    --transition-smooth: all 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --background: 222.2 47.4% 11.2%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 47.4% 13%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 47.4% 13%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 241 84% 70%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 174 72% 56%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 241 84% 70%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 241 84% 70%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 241 84% 70%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(241 84% 65%), hsl(174 72% 60%));
+    --gradient-surface: linear-gradient(180deg, hsl(222.2 47.4% 13%), hsl(217.2 32.6% 17.5%));
+    --shadow-elevated: 0 12px 34px -14px hsl(241 84% 70% / 0.45);
+    --shadow-soft: 0 8px 20px -10px hsl(0 0% 0% / 0.25);
+  }
+}
+
+@layer components {
+  button {
+    @apply transition-smooth;
+  }
+
+  input,
+  textarea,
+  select {
+    @apply transition-smooth focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .card-elevate {
+    @apply shadow-soft transition-smooth hover:shadow-brand hover:-translate-y-0.5;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans leading-relaxed antialiased;
+  }
+
+  h1 {
+    @apply font-heading text-4xl md:text-5xl font-semibold tracking-tight;
+  }
+
+  h2 {
+    @apply font-heading text-3xl md:text-4xl font-semibold tracking-tight;
+  }
+
+  h3 {
+    @apply font-heading text-2xl md:text-3xl font-semibold tracking-tight;
+  }
+
+  h4 {
+    @apply font-heading text-xl md:text-2xl font-semibold;
+  }
+
+  small, .caption {
+    @apply text-sm text-muted-foreground;
+  }
+}
+
+@layer utilities {
+  .bg-gradient-brand { background-image: var(--gradient-primary); }
+  .bg-gradient-surface { background-image: var(--gradient-surface); }
+  .shadow-brand { box-shadow: var(--shadow-elevated); }
+  .shadow-soft { box-shadow: var(--shadow-soft); }
+  .transition-smooth { transition: var(--transition-smooth); }
+}
+
+/* Global scrollbar styling that adapts to light/dark theme */
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--muted-foreground) / 0.5) hsl(var(--muted) / 0.3);
+}
+
+/* WebKit (Chrome, Edge, Safari) */
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-track {
+  background: hsl(var(--muted) / 0.3);
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-thumb {
+  background-color: hsl(var(--muted-foreground) / 0.6);
+  border-radius: 999px;
+  border: 2px solid hsl(var(--muted) / 0.3);
+}
+*::-webkit-scrollbar-thumb:hover {
+  background-color: hsl(var(--muted-foreground) / 0.8);
+}
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}

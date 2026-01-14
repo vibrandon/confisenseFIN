@@ -1,0 +1,23 @@
+{
+  "feature_names": [
+    "duration",
+    "min_pitch",
+    "max_pitch",
+    "mean_pitch",
+    "pitch_sd",
+    "intensityMin",
+    "intensityMax",
+    "intensityMean",
+    "intensitySD",
+    "jitter",
+    "shimmer",
+    "fmean1",
+    "fmean2",
+    "fmean3",
+    "f2meanf1",
+    "f3meanf1",
+    "diffPitchMaxMin",
+    "diffPitchMaxMean"
+  ]
+}
+

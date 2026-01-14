@@ -1,0 +1,17 @@
+{
+  "label2id": {
+    "confident": 0,
+    "kinda confident": 1,
+    "not confident": 2
+  },
+  "id2label": {
+    "0": "confident",
+    "1": "kinda confident",
+    "2": "not confident"
+  },
+  "classes": [
+    "0",
+    "1",
+    "2"
+  ]
+}

@@ -1,0 +1,9 @@
+# Local environment variables
+.env
+api/.env
+
+api/tmp
+api/logs
+debug
+
+zContext
